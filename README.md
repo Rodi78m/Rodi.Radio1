@@ -1,84 +1,71 @@
-# Rodi.Radio1
+Rodi.Mix
 <html lang="ar">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rodi Mix Radio</title>
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #f0e6d2;
-    color: #333;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-  }
-  header {
-    background: #8B4513;
-    color: white;
-    padding: 20px;
-  }
-  header h1 {
-    margin: 0;
-  }
-  .language-bar {
-    margin-top: 10px;
-  }
-  .language-bar button {
-    margin: 0 5px;
-    padding: 10px 15px;
-    border: none;
-    background: #D2B48C;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-  }
-  .language-bar button:hover {
-    background: #c48b5c;
-  }
-  #player-box {
-    margin: 20px auto;
-    width: 90%;
-  }
-  iframe {
-    width: 100%;
-    height: 166px;
-    border: none;
-    border-radius: 10px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <title>Rodi Mix Radio</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #eee;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px;
+      border: none;
+      background: #8B4513;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    iframe {
+      width: 100%;
+      max-width: 700px;
+      height: 300px;
+      border: none;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    #player-box {
+      margin-top: 20px;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <h1>🎧 Rodi Mix Radio</h1>
-  <div class="language-bar">
-    <button onclick="load('ar')">العربية</button>
-    <button onclick="load('ku')">كردي</button>
-    <button onclick="load('en')">English</button>
-    <button onclick="load('de')">Deutsch</button>
-  </div>
-</header>
+  <h2>🎧 Rodi Mix Radio</h2>
 
-<div id="player-box"></div>
+  <button onclick="load('ar')">العربية</button>
+  <button onclick="load('ku')">كردي</button>
+  <button onclick="load('en')">English</button>
+  <button onclick="load('de')">Deutsch</button>
 
-<script>
-const links = {
-  ar: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/8F4OjyT2rhUL06Friu&auto_play=false",
-  ku: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/TRu6ULP4OOhHfDiSuq&auto_play=false",
-  en: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/uasUDhCcNVwcpXOmxw&auto_play=false",
-  de: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/8S47Uqyf05V&auto_play=false"
-};
+  <div id="player-box"></div>
 
-function load(lang){
-  document.getElementById('player-box').innerHTML =
-    `<iframe scrolling="no" frameborder="no" allow="autoplay" src="${links[lang]}"></iframe>`;
-}
+  <script>
+    const links = {
+      ar: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/8F4OjyT2rhUL06Friu&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",
+      ku: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/TRu6ULP4OOhHfDiSuq&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",
+      en: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/uasUDhCcNVwcpXOmxw&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",
+      de: "https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/8S47Uqyf05VRGGCDRn&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
+    };
 
-// تحميل اللغة العربية تلقائيًا عند فتح الصفحة
-load('ar');
-</script>
+    function load(lang) {
+      const playerBox = document.getElementById('player-box');
+      if (links[lang]) {
+        playerBox.innerHTML = `<iframe src="${links[lang]}" allow="autoplay" loading="lazy"></iframe>`;
+      } else {
+        playerBox.innerHTML = "<p>محتوى غير متوفر</p>";
+      }
+    }
+
+    // تحميل اللغة الافتراضية عند فتح الصفحة (مثلاً الكردية)
+    load('ku');
+  </script>
 
 </body>
 </html>
